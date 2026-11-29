@@ -96,7 +96,7 @@ Each package has its own README with the detail: `Variation/`,
 ## Attribution and License
 
 This project is adapted from [Molecular-Evolution](<https://github.com/DominicMashak/Molecular-Evolution>) by
-<DominicMashak>, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+(<DominicMashak>), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 Copyright (c) <year> <original copyright holder>
 
