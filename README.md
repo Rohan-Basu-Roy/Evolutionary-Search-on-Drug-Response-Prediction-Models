@@ -96,5 +96,31 @@ Each package has its own README with the detail: `Variation/`,
 ## Attribution and License
 
 This project is adapted from [Molecular-Evolution](https://github.com/DominicMashak/Molecular-Evolution) by
-Dominic Mashak
-**Modifications:** quantum chemistry support removed.
+Dominic Mashak, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+Copyright (c) 2025 Dominic Mashak
+
+**Modifications:** NLO and SmartCADD support removed. Quantum chemistry calculations removed. GPDRP support added
+
+## References
+
+1. D. Mashak, *Molecular-Evolution*. GitHub repository.
+   https://github.com/DominicMashak/Molecular-Evolution
+
+2. Y. Yang and P. Li, "GPDRP: a multimodal framework for drug response
+   prediction with graph transformer," *BMC Bioinformatics*, vol. 24,
+   no. 1, 2023. https://doi.org/10.1186/s12859-023-05618-0
+
+3. H.-G. Beyer and H.-P. Schwefel, "Evolution strategies – A comprehensive
+   introduction," *Natural Computing*, vol. 1, pp. 3–52, 2002.
+   https://doi.org/10.1023/A:1015059928466
+
+4. A. E. Eiben and J. E. Smith, *Introduction to Evolutionary Computing*,
+   2nd ed. Berlin: Springer, Natural Computing Series, 2015.
+   https://doi.org/10.1007/978-3-662-44874-8
+
+5. W. Yang, J. Soares, P. Greninger, et al., "Genomics of Drug Sensitivity
+   in Cancer (GDSC): a resource for therapeutic biomarker discovery in
+   cancer cells," *Nucleic Acids Research*, vol. 41, no. D1, pp. D955–D961,
+   2013. https://doi.org/10.1093/nar/gks1111
+   Data available at https://www.cancerrxgene.org/downloads/bulk_download
