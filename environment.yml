@@ -1,6 +1,7 @@
 name: chemo-evo
 channels:
   - conda-forge
+  - nodefaults
 dependencies:
   - python=3.10
   - rdkit=2025.09.5
