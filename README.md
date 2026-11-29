@@ -98,7 +98,7 @@ Each package has its own README with the detail: `Variation/`,
 This project is adapted from [Molecular-Evolution](https://github.com/DominicMashak/Molecular-Evolution) by
 Dominic Mashak, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
-Copyright (c) 2025 Dominic Mashak
+
 
 **Modifications:** NLO and SmartCADD support removed. Quantum chemistry calculations removed. GPDRP support added
 
