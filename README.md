@@ -92,3 +92,15 @@ the panel — mean, SD, and the most and least sensitive lines.
 
 Each package has its own README with the detail: `Variation/`,
 `DRP_Fitness_Functions/`, `algorithms/`, `analysis/`.
+
+## Attribution and License
+
+This project is adapted from [Molecular-Evolution](<original-repo-url>) by
+<original author(s)>, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+Copyright (c) <year> <original copyright holder>
+
+**Modifications:** quantum chemistry support removed; <other changes>.
+
+This project is likewise licensed under CC BY-NC 4.0 and is provided
+as-is, without warranties of any kind.
