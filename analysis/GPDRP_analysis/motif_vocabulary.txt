@@ -1,0 +1,179 @@
+GDSC2 MOTIF VOCABULARY
+==============================================================================
+
+Number of Motifs = 104
+  ELEMENT x BOND = 39
+  FUNCTIONAL GROUPS (rdkit.Chem.Fragments) = 65
+
+------------------------------------------------------------------------------
+
+Source          /Users/rohanbasuroy/Documents/GitHub/GPDRP_GDSC2
+Generated       2026-11-29
+
+211 distinct structures, from 215 dataset rows
+  excluded by name (2): Cisplatin, Oxaliplatin  [metal coordination spheres are not representable here]
+  salts reduced to parent (7): BMS-345541, EHT-1864, GSK-LSD1-2HCl, GSK2110183B, GW441756, Obatoclax Mesylate, Sepantronium bromide
+  duplicate structures merged (2):
+      GSK-LSD1-2HCl  ==  GSK-LSD1
+      GSK2110183B  ==  Afuresertib
+
+Each line reads:
+  motif: present in N/CORPUS molecules (PCT), TOTAL occurrences,
+         mean MEAN per molecule containing it, max MAX in <drug>
+
+"present in" is the support question -- how many distinct drugs
+contain this at all. A motif present in one or two drugs is supported
+by one or two compounds, which is the condition that makes a surrogate
+exploitable: GDSC2 has exactly one boron-bearing drug, and an
+unconstrained run found it.
+
+"mean per molecule containing it" is conditional on presence, so it
+is never below 1. The unconditional mean over the whole corpus is in
+the CSV as mean_over_corpus.
+
+==============================================================================
+ELEMENT x BOND (39 motifs)
+==============================================================================
+
+C-H   present in 211/211 molecules (100.0%), 4,780 occurrences, mean 22.65 per molecule containing it, max 83 in Temsirolimus
+C-C   present in 210/211 molecules (99.5%), 1,669 occurrences, mean 7.95 per molecule containing it, max 47 in Temsirolimus
+C:C   present in 199/211 molecules (94.3%), 2,554 occurrences, mean 12.83 per molecule containing it, max 34 in Sabutoclax
+C-N   present in 199/211 molecules (94.3%), 984 occurrences, mean 4.94 per molecule containing it, max 27 in Dactinomycin
+H-N   present in 177/211 molecules (83.9%), 394 occurrences, mean 2.23 per molecule containing it, max 17 in Bleomycin
+C:N   present in 162/211 molecules (76.8%), 806 occurrences, mean 4.98 per molecule containing it, max 13 in Savolitinib
+C=O   present in 160/211 molecules (75.8%), 279 occurrences, mean 1.74 per molecule containing it, max 13 in Dactinomycin
+C-O   present in 139/211 molecules (65.9%), 527 occurrences, mean 3.79 per molecule containing it, max 18 in Bleomycin
+H-O   present in 75/211 molecules (35.5%), 142 occurrences, mean 1.89 per molecule containing it, max 8 in Bleomycin
+C-F   present in 53/211 molecules (25.1%), 103 occurrences, mean 1.94 per molecule containing it, max 5 in Fulvestrant
+C-S   present in 42/211 molecules (19.9%), 82 occurrences, mean 1.95 per molecule containing it, max 5 in Navitoclax
+N:N   present in 42/211 molecules (19.9%), 55 occurrences, mean 1.31 per molecule containing it, max 3 in Savolitinib
+C-Cl  present in 41/211 molecules (19.4%), 54 occurrences, mean 1.32 per molecule containing it, max 2 in AGK2
+C=C   present in 31/211 molecules (14.7%), 53 occurrences, mean 1.71 per molecule containing it, max 6 in Tanespimycin
+O=S   present in 26/211 molecules (12.3%), 52 occurrences, mean 2.00 per molecule containing it, max 4 in Navitoclax
+C:S   present in 23/211 molecules (10.9%), 52 occurrences, mean 2.26 per molecule containing it, max 4 in Bleomycin
+N-S   present in 16/211 molecules (7.6%), 16 occurrences, mean 1.00 per molecule containing it, max 1 in ABT737
+C:O   present in 15/211 molecules (7.1%), 25 occurrences, mean 1.67 per molecule containing it, max 2 in AGK2
+C=N   present in 13/211 molecules (6.2%), 14 occurrences, mean 1.08 per molecule containing it, max 2 in MIM1
+N-O   present in 9/211 molecules (4.3%), 9 occurrences, mean 1.00 per molecule containing it, max 1 in ABT737
+C#N   present in 8/211 molecules (3.8%), 8 occurrences, mean 1.00 per molecule containing it, max 1 in AGK2
+N:O   present in 6/211 molecules (2.8%), 7 occurrences, mean 1.17 per molecule containing it, max 2 in GSK269962A
+Br-C  present in 5/211 molecules (2.4%), 5 occurrences, mean 1.00 per molecule containing it, max 1 in MK-8776
+N-N   present in 4/211 molecules (1.9%), 5 occurrences, mean 1.25 per molecule containing it, max 2 in Elesclomol
+C-I   present in 4/211 molecules (1.9%), 4 occurrences, mean 1.00 per molecule containing it, max 1 in BX795
+N=O   present in 3/211 molecules (1.4%), 3 occurrences, mean 1.00 per molecule containing it, max 1 in ABT737
+O-P   present in 2/211 molecules (0.9%), 5 occurrences, mean 2.50 per molecule containing it, max 4 in Zoledronate
+C#C   present in 2/211 molecules (0.9%), 3 occurrences, mean 1.50 per molecule containing it, max 2 in AZD5582
+O=P   present in 2/211 molecules (0.9%), 3 occurrences, mean 1.50 per molecule containing it, max 2 in Zoledronate
+H-S   present in 2/211 molecules (0.9%), 2 occurrences, mean 1.00 per molecule containing it, max 1 in N-acetyl cysteine
+S-S   present in 2/211 molecules (0.9%), 2 occurrences, mean 1.00 per molecule containing it, max 1 in Romidepsin
+B-O   present in 1/211 molecules (0.5%), 2 occurrences, mean 2.00 per molecule containing it, max 2 in Bortezomib
+C-P   present in 1/211 molecules (0.5%), 2 occurrences, mean 2.00 per molecule containing it, max 2 in Zoledronate
+C=S   present in 1/211 molecules (0.5%), 2 occurrences, mean 2.00 per molecule containing it, max 2 in Elesclomol
+N-P   present in 1/211 molecules (0.5%), 2 occurrences, mean 2.00 per molecule containing it, max 2 in Cyclophosphamide
+B-C   present in 1/211 molecules (0.5%), 1 occurrences, mean 1.00 per molecule containing it, max 1 in Bortezomib
+N=N   present in 1/211 molecules (0.5%), 1 occurrences, mean 1.00 per molecule containing it, max 1 in Dacarbazine
+N=S   present in 1/211 molecules (0.5%), 1 occurrences, mean 1.00 per molecule containing it, max 1 in AZD6738
+O-S   present in 1/211 molecules (0.5%), 1 occurrences, mean 1.00 per molecule containing it, max 1 in Pevonedistat
+
+==============================================================================
+FUNCTIONAL GROUPS (rdkit.Chem.Fragments) (65 motifs)
+==============================================================================
+
+fr_NH0                  present in 180/211 molecules (85.3%), 569 occurrences, mean 3.16 per molecule containing it, max 9 in Savolitinib
+fr_benzene              present in 175/211 molecules (82.9%), 312 occurrences, mean 1.78 per molecule containing it, max 6 in Sabutoclax
+fr_Ar_N                 present in 162/211 molecules (76.8%), 454 occurrences, mean 2.80 per molecule containing it, max 9 in Savolitinib
+fr_NH1                  present in 161/211 molecules (76.3%), 276 occurrences, mean 1.71 per molecule containing it, max 7 in Bleomycin
+fr_C_O                  present in 141/211 molecules (66.8%), 241 occurrences, mean 1.71 per molecule containing it, max 12 in Dactinomycin
+fr_bicyclic             present in 135/211 molecules (64.0%), 277 occurrences, mean 2.05 per molecule containing it, max 13 in Lestaurtinib
+fr_C_O_noCOO            present in 132/211 molecules (62.6%), 225 occurrences, mean 1.70 per molecule containing it, max 12 in Dactinomycin
+fr_aniline              present in 129/211 molecules (61.1%), 229 occurrences, mean 1.78 per molecule containing it, max 4 in BI-2536
+fr_amide                present in 115/211 molecules (54.5%), 182 occurrences, mean 1.58 per molecule containing it, max 10 in Dactinomycin
+fr_ether                present in 104/211 molecules (49.3%), 195 occurrences, mean 1.88 per molecule containing it, max 6 in Temsirolimus
+fr_halogen              present in 82/211 molecules (38.9%), 166 occurrences, mean 2.02 per molecule containing it, max 5 in Avagacestat
+fr_aryl_methyl          present in 68/211 molecules (32.2%), 94 occurrences, mean 1.38 per molecule containing it, max 4 in AZD5991
+fr_pyridine             present in 67/211 molecules (31.8%), 85 occurrences, mean 1.27 per molecule containing it, max 3 in LGK974
+fr_NH2                  present in 51/211 molecules (24.2%), 59 occurrences, mean 1.16 per molecule containing it, max 5 in Bleomycin
+fr_Al_OH                present in 46/211 molecules (21.8%), 80 occurrences, mean 1.74 per molecule containing it, max 8 in Bleomycin
+fr_methoxy              present in 46/211 molecules (21.8%), 67 occurrences, mean 1.46 per molecule containing it, max 3 in Piperlongumine
+fr_Ar_NH                present in 45/211 molecules (21.3%), 48 occurrences, mean 1.07 per molecule containing it, max 2 in 5-Fluorouracil
+fr_Nhpyrrole            present in 45/211 molecules (21.3%), 48 occurrences, mean 1.07 per molecule containing it, max 2 in 5-Fluorouracil
+fr_Al_OH_noTert         present in 34/211 molecules (16.1%), 61 occurrences, mean 1.79 per molecule containing it, max 8 in Bleomycin
+fr_para_hydroxylation   present in 32/211 molecules (15.2%), 37 occurrences, mean 1.16 per molecule containing it, max 2 in Entinostat
+fr_imidazole            present in 29/211 molecules (13.7%), 30 occurrences, mean 1.03 per molecule containing it, max 2 in EPZ5676
+fr_ArN                  present in 27/211 molecules (12.8%), 28 occurrences, mean 1.04 per molecule containing it, max 2 in Methotrexate
+fr_morpholine           present in 23/211 molecules (10.9%), 26 occurrences, mean 1.13 per molecule containing it, max 2 in AZD2014
+fr_piperzine            present in 23/211 molecules (10.9%), 23 occurrences, mean 1.00 per molecule containing it, max 1 in ABT737
+fr_piperdine            present in 21/211 molecules (10.0%), 24 occurrences, mean 1.14 per molecule containing it, max 3 in PRIMA-1MET
+fr_Ar_OH                present in 19/211 molecules (9.0%), 37 occurrences, mean 1.95 per molecule containing it, max 6 in Sabutoclax
+fr_Ndealkylation1       present in 19/211 molecules (9.0%), 24 occurrences, mean 1.26 per molecule containing it, max 4 in Dactinomycin
+fr_phenol               present in 18/211 molecules (8.5%), 36 occurrences, mean 2.00 per molecule containing it, max 6 in Sabutoclax
+fr_phenol_noOrthoHbond  present in 18/211 molecules (8.5%), 36 occurrences, mean 2.00 per molecule containing it, max 6 in Sabutoclax
+fr_alkyl_halide         present in 17/211 molecules (8.1%), 51 occurrences, mean 3.00 per molecule containing it, max 5 in Fulvestrant
+fr_ketone               present in 17/211 molecules (8.1%), 26 occurrences, mean 1.53 per molecule containing it, max 3 in Epirubicin
+fr_Ndealkylation2       present in 16/211 molecules (7.6%), 19 occurrences, mean 1.19 per molecule containing it, max 2 in AZD5582
+fr_ester                present in 15/211 molecules (7.1%), 27 occurrences, mean 1.80 per molecule containing it, max 4 in Paclitaxel
+fr_thiophene            present in 15/211 molecules (7.1%), 16 occurrences, mean 1.07 per molecule containing it, max 2 in CCT007093
+fr_sulfonamd            present in 15/211 molecules (7.1%), 15 occurrences, mean 1.00 per molecule containing it, max 1 in ABT737
+fr_COO                  present in 14/211 molecules (6.6%), 16 occurrences, mean 1.14 per molecule containing it, max 2 in Methotrexate
+fr_COO2                 present in 14/211 molecules (6.6%), 16 occurrences, mean 1.14 per molecule containing it, max 2 in Methotrexate
+fr_allylic_oxid         present in 13/211 molecules (6.2%), 36 occurrences, mean 2.77 per molecule containing it, max 9 in Tretinoin
+fr_ketone_Topliss       present in 11/211 molecules (5.2%), 15 occurrences, mean 1.36 per molecule containing it, max 3 in Rapamycin
+fr_priamide             present in 11/211 molecules (5.2%), 13 occurrences, mean 1.18 per molecule containing it, max 3 in Bleomycin
+fr_sulfide              present in 11/211 molecules (5.2%), 13 occurrences, mean 1.18 per molecule containing it, max 2 in AZD5991
+fr_urea                 present in 11/211 molecules (5.2%), 11 occurrences, mean 1.00 per molecule containing it, max 1 in AGI-6780
+fr_Al_COO               present in 9/211 molecules (4.3%), 11 occurrences, mean 1.22 per molecule containing it, max 2 in Methotrexate
+fr_sulfone              present in 9/211 molecules (4.3%), 9 occurrences, mean 1.00 per molecule containing it, max 1 in AZD5438
+fr_thiazole             present in 8/211 molecules (3.8%), 10 occurrences, mean 1.25 per molecule containing it, max 2 in Bleomycin
+fr_Imine                present in 8/211 molecules (3.8%), 8 occurrences, mean 1.00 per molecule containing it, max 1 in A-366
+fr_nitrile              present in 8/211 molecules (3.8%), 8 occurrences, mean 1.00 per molecule containing it, max 1 in AGK2
+fr_unbrch_alkane        present in 7/211 molecules (3.3%), 16 occurrences, mean 2.29 per molecule containing it, max 6 in Fulvestrant
+fr_lactone              present in 7/211 molecules (3.3%), 8 occurrences, mean 1.14 per molecule containing it, max 2 in Dactinomycin
+fr_imide                present in 7/211 molecules (3.3%), 7 occurrences, mean 1.00 per molecule containing it, max 1 in AZD1208
+fr_Ar_COO               present in 5/211 molecules (2.4%), 5 occurrences, mean 1.00 per molecule containing it, max 1 in AZD5991
+fr_amidine              present in 5/211 molecules (2.4%), 5 occurrences, mean 1.00 per molecule containing it, max 1 in A-366
+fr_N_O                  present in 4/211 molecules (1.9%), 4 occurrences, mean 1.00 per molecule containing it, max 1 in PCI-34051
+fr_alkyl_carbamate      present in 3/211 molecules (1.4%), 3 occurrences, mean 1.00 per molecule containing it, max 1 in Docetaxel
+fr_furan                present in 3/211 molecules (1.4%), 3 occurrences, mean 1.00 per molecule containing it, max 1 in AGK2
+fr_nitro                present in 3/211 molecules (1.4%), 3 occurrences, mean 1.00 per molecule containing it, max 1 in ABT737
+fr_HOCCN                present in 2/211 molecules (0.9%), 2 occurrences, mean 1.00 per molecule containing it, max 1 in Dasatinib
+fr_SH                   present in 2/211 molecules (0.9%), 2 occurrences, mean 1.00 per molecule containing it, max 1 in N-acetyl cysteine
+fr_nitro_arom           present in 2/211 molecules (0.9%), 2 occurrences, mean 1.00 per molecule containing it, max 1 in ABT737
+fr_C_S                  present in 1/211 molecules (0.5%), 2 occurrences, mean 2.00 per molecule containing it, max 2 in Elesclomol
+fr_hdrzine              present in 1/211 molecules (0.5%), 2 occurrences, mean 2.00 per molecule containing it, max 2 in Elesclomol
+fr_aldehyde             present in 1/211 molecules (0.5%), 1 occurrences, mean 1.00 per molecule containing it, max 1 in MG-132
+fr_hdrzone              present in 1/211 molecules (0.5%), 1 occurrences, mean 1.00 per molecule containing it, max 1 in WEHI-539
+fr_oxime                present in 1/211 molecules (0.5%), 1 occurrences, mean 1.00 per molecule containing it, max 1 in SB590885
+fr_term_acetylene       present in 1/211 molecules (0.5%), 1 occurrences, mean 1.00 per molecule containing it, max 1 in Erlotinib
+
+==============================================================================
+SINGLE-COMPOUND SUPPORT
+==============================================================================
+
+Motifs that occur in only one or two drugs. These are where a
+prediction has the least evidence behind it.
+
+ELEMENT x BOND: 13 motif(s)
+  O-P                    2 drug(s): Zoledronate and 1 other
+  C#C                    2 drug(s): AZD5582 and 1 other
+  O=P                    2 drug(s): Zoledronate and 1 other
+  H-S                    2 drug(s): N-acetyl cysteine and 1 other
+  S-S                    2 drug(s): Romidepsin and 1 other
+  B-O                    1 drug(s): Bortezomib
+  C-P                    1 drug(s): Zoledronate
+  C=S                    1 drug(s): Elesclomol
+  N-P                    1 drug(s): Cyclophosphamide
+  B-C                    1 drug(s): Bortezomib
+  N=N                    1 drug(s): Dacarbazine
+  N=S                    1 drug(s): AZD6738
+  O-S                    1 drug(s): Pevonedistat
+
+FUNCTIONAL GROUPS (rdkit.Chem.Fragments): 9 motif(s)
+  fr_HOCCN               2 drug(s): Dasatinib and 1 other
+  fr_SH                  2 drug(s): N-acetyl cysteine and 1 other
+  fr_nitro_arom          2 drug(s): ABT737 and 1 other
+  fr_C_S                 1 drug(s): Elesclomol
+  fr_hdrzine             1 drug(s): Elesclomol
+  fr_aldehyde            1 drug(s): MG-132
+  fr_hdrzone             1 drug(s): WEHI-539
+  fr_oxime               1 drug(s): SB590885
+  fr_term_acetylene      1 drug(s): Erlotinib

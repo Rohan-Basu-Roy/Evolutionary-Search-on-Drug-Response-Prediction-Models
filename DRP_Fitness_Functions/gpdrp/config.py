@@ -54,8 +54,23 @@ STARTING_SETS_DIR = PACKAGE_DIR / 'starting_sets'
 
 # ── GPDRP checkout ───────────────────────────────────────────────────────────
 
+# GPDRP_GDSC2 comes first deliberately. Two checkouts exist and they are
+# different models, not two copies of one:
+#
+#   GPDRP_GDSC2   215 drugs, 460 cell lines,  92,017 measurements
+#   GPDRP         173 drugs, 550 cell lines,  80,056 measurements
+#
+# GDSC2 is the one this project's results are built on: it is what the batch
+# seed sweeps used, what the structural and motif screens were calibrated
+# against (their rule counts are quoted per 215 drugs), and what the bundled
+# gdsc2_cell_lines.txt list matches exactly. Defaulting to the other one would
+# score every molecule against a model trained on a different panel, and
+# nothing would look wrong -- the numbers would just quietly be about something
+# else. Set GPDRP_DIR to override.
 _GPDRP_DIR_CANDIDATES: Tuple[Path, ...] = (
+    Path.home() / 'Documents' / 'GitHub' / 'GPDRP_GDSC2',
     Path.home() / 'Documents' / 'GitHub' / 'GPDRP',
+    Path.home() / 'GPDRP_GDSC2',
     Path.home() / 'GPDRP',
 )
 

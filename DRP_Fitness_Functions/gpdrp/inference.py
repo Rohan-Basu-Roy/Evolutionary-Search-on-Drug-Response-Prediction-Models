@@ -301,27 +301,44 @@ def predict_with_graph(model, device, graph, cell_feature):
     return inverse_transform(pred.item())
 
 
-def predict_average(model, device, smiles, cell_features):
-    """Mean predicted ln(IC50) across a panel of cell lines.
+def predict_per_cell_line(model, device, smiles, cell_features):
+    """Predicted ln(IC50) for one molecule against every supplied cell line.
 
-    Parses the molecule once, then scores it against every supplied expression
-    vector. Per-cell-line failures are skipped rather than fatal, so one bad
-    vector does not lose the molecule.
+    Parses the molecule once and reuses its graph, so the cost is one RDKit
+    parse rather than one per cell line. Per-cell-line failures are skipped
+    rather than fatal: one bad expression vector should not lose the molecule.
 
     Returns:
-        ``(mean, n_scored)``, or ``(None, 0)`` if every cell line failed.
+        ``{cell_line: ln_ic50}``, possibly missing entries for lines that
+        failed, and empty if every one did.
 
     Raises:
         ValueError: if the SMILES itself is invalid -- checked once, up front.
     """
     graph = parse_molecule_graph(smiles)
-    predictions = []
-    for cell_feature in cell_features.values():
+    predictions = {}
+    for name, cell_feature in cell_features.items():
         try:
-            predictions.append(predict_with_graph(model, device, graph, cell_feature))
+            predictions[name] = predict_with_graph(model, device, graph, cell_feature)
         except Exception:
             pass
-    return (float(np.mean(predictions)) if predictions else None), len(predictions)
+    return predictions
+
+
+def predict_average(model, device, smiles, cell_features):
+    """Mean predicted ln(IC50) across a panel of cell lines.
+
+    Returns:
+        ``(mean, n_scored)``, or ``(None, 0)`` if every cell line failed.
+
+    Raises:
+        ValueError: if the SMILES itself is invalid.
+    """
+    # Defined in terms of the per-cell-line pass so the mean reported here can
+    # never drift from the distribution reported by a profile.
+    predictions = predict_per_cell_line(model, device, smiles, cell_features)
+    values = list(predictions.values())
+    return (float(np.mean(values)) if values else None), len(values)
 
 
 # ── standalone CLI ───────────────────────────────────────────────────────────

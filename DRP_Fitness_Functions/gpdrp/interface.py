@@ -256,6 +256,61 @@ class GPDRPInterface:
 
     # ── public API ───────────────────────────────────────────────────────────
 
+    def molecular_properties(self, smiles: str) -> Optional[Dict[str, Any]]:
+        """RDKit descriptors, QED and SA score for one molecule.
+
+        The same values the QED and SA gates are applied to, exposed so a
+        profiling tool reports exactly what the search filtered on rather than
+        recomputing it and risking a different answer. ``None`` if RDKit cannot
+        parse the SMILES.
+        """
+        return self._compute_properties(smiles)
+
+    def screen(self, smiles: str) -> List[str]:
+        """Structural alerts for one molecule under the configured screen.
+
+        Empty means the molecule would reach the surrogate.
+        """
+        return self._screen(smiles)
+
+    def describe_alerts(self, alerts: List[str]) -> str:
+        """Render alert names as one human-readable line."""
+        return self._describe_alerts(alerts)
+
+    def predict_per_cell_line(
+        self,
+        smiles: str,
+        cell_lines_file: Optional[str] = None,
+    ) -> Dict[str, float]:
+        """Predicted ln(IC50) against every cell line in a panel.
+
+        The whole distribution, not just its mean -- which is what makes
+        "most sensitive cell line" and "spread across the panel" answerable.
+
+        Args:
+            cell_lines_file: Restrict the panel to the cell lines named in this
+                file. Defaults to this interface's own ``cell_lines_file``.
+
+        Returns:
+            ``{cell_line: ln_ic50}``.
+
+        Raises:
+            RuntimeError: if the molecule could not be scored at all. This is
+                a direct query rather than a step in a search, so a failure is
+                raised instead of being folded into a penalty fitness.
+        """
+        panel = cell_lines_file if cell_lines_file is not None else self.cell_lines_file
+        results = self._get_pool().calculate_batch(
+            [smiles], 'per_cell', self.cell_line, panel
+        )
+        if not results:
+            raise RuntimeError(f'No result returned for {smiles}')
+
+        result = results[0]
+        if result.get('error'):
+            raise RuntimeError(f'GPDRP could not score {smiles}: {result["error"]}')
+        return result['per_cell']
+
     def calculate(self, smiles: str) -> Dict[str, Any]:
         """Score one molecule.
 

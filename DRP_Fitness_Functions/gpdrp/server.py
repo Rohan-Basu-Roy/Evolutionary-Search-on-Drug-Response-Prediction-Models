@@ -34,6 +34,10 @@ response::
     {"id": <int>, "results": [{"smiles": <str>, "lnic50": <float>}
                               | {"smiles": <str>, "error": <str>}, ...]}
 
+"per_cell" additionally returns the whole distribution behind that mean::
+
+    {"smiles": <str>, "lnic50": <float>, "per_cell": {<cell line>: <float>}}
+
 shutdown::
 
     {"cmd": "shutdown"}
@@ -97,15 +101,20 @@ class _Predictor:
     def predict(self, smiles, mode, cell_line, cell_lines_file):
         """Score one molecule. Returns ``{'lnic50': float}`` or ``{'error': str}``."""
         try:
-            if mode == 'average':
+            if mode in ('average', 'per_cell'):
                 cells = self._get_all_cells(cell_lines_file)
                 if not cells:
-                    return {'error': 'no cell lines available for average mode'}
-                average, _n = inference.predict_average(
+                    return {'error': f'no cell lines available for {mode} mode'}
+                per_cell = inference.predict_per_cell_line(
                     self.model, self.device, smiles, cells
                 )
-                if average is None:
+                if not per_cell:
                     return {'error': 'all per-cell-line predictions failed'}
+                average = float(sum(per_cell.values()) / len(per_cell))
+                # 'per_cell' adds the whole distribution; the mean is reported
+                # either way so a caller never has to recompute it.
+                if mode == 'per_cell':
+                    return {'lnic50': average, 'per_cell': per_cell}
                 return {'lnic50': average}
 
             cell_feature = self._get_single_cell(cell_line)
