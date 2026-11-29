@@ -1,0 +1,17 @@
+name: chemo-evo
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - rdkit=2025.09.5
+  - numpy=2.2.6
+  - pandas=2.3.3
+  - matplotlib=3.10.8
+  - seaborn=0.13.2
+  - pymoo=0.6.1.5
+  - pip
+  - pip:
+    - scipy==1.15.3
+    - selfies==2.2.0
+    - torch==2.12.1
+    - ribs==0.11.0
