@@ -95,12 +95,6 @@ Each package has its own README with the detail: `Variation/`,
 
 ## Attribution and License
 
-This project is adapted from [Molecular-Evolution](<https://github.com/DominicMashak/Molecular-Evolution>) by
-(<DominicMashak>), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
-
-Copyright (c) <year> <original copyright holder>
-
-**Modifications:** quantum chemistry support removed; <other changes>.
-
-This project is likewise licensed under CC BY-NC 4.0 and is provided
-as-is, without warranties of any kind.
+This project is adapted from [Molecular-Evolution](https://github.com/DominicMashak/Molecular-Evolution) by
+Dominic Mashak
+**Modifications:** quantum chemistry support removed.
