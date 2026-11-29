@@ -8,7 +8,7 @@ package knows how a molecule is scored, which is what keeps the fitness side
 
 Typical use::
 
-    from variation import MoleculeGenerator
+    from Variation import MoleculeGenerator
 
     generator = MoleculeGenerator(seed=42, atom_set='gpdrp', encoding='smiles')
     child = generator.mutate_as_smiles('CC(=O)Nc1ccccc1')
@@ -16,9 +16,9 @@ Typical use::
 Three things are pluggable, each through a registry, each without editing the
 code that consumes it:
 
-* **chemistry boxes** -- :func:`register_atom_set` (:mod:`variation.atom_sets`)
-* **encodings** -- :func:`register_encoding` (:mod:`variation.encodings`)
-* **base-molecule libraries** -- :func:`register_base_library` (:mod:`variation.seeds`)
+* **chemistry boxes** -- :func:`register_atom_set` (:mod:`Variation.atom_sets`)
+* **encodings** -- :func:`register_encoding` (:mod:`Variation.encodings`)
+* **base-molecule libraries** -- :func:`register_base_library` (:mod:`Variation.seeds`)
 
 Only the SMILES encoding ships today. The ``gpdrp`` chemistry box is the
 default: the element set and size window the GPDRP surrogate was fit on.

@@ -14,7 +14,7 @@ An encoding owns four things:
 * how to tell whether a solution is valid (:meth:`Encoding.validate`)
 
 Everything else is shared. Crossover is not an encoding concern: it runs on
-RDKit molecules in :mod:`variation.crossover`, and a non-SMILES encoding
+RDKit molecules in :mod:`Variation.crossover`, and a non-SMILES encoding
 reaches it by decoding, crossing, and re-encoding.
 
 Why round-trip through SMILES at all: the fitness side of this project --
@@ -24,7 +24,7 @@ search *moves* without touching how anything is *scored*.
 
 To add one::
 
-    # variation/encodings/selfies.py
+    # Variation/encodings/selfies.py
     from . import Encoding, register_encoding
 
     class SelfiesEncoding(Encoding):
@@ -155,7 +155,7 @@ def _load_builtins() -> None:
     """Import and register the encodings shipped with this package.
 
     Deferred rather than imported at module top so that
-    ``variation.encodings.smiles`` can import :class:`Encoding` from this
+    ``Variation.encodings.smiles`` can import :class:`Encoding` from this
     module without a circular import.
     """
     global _BUILTINS_LOADED
@@ -184,7 +184,7 @@ def get_encoding(
     except KeyError:
         raise ValueError(
             f"Unknown encoding '{name}'. Registered: {list(available_encodings())}. "
-            f"See variation/encodings/__init__.py for how to add one."
+            f"See Variation/encodings/__init__.py for how to add one."
         ) from None
     return encoding_cls(atom_set=atom_set, mutation_weights=mutation_weights)
 

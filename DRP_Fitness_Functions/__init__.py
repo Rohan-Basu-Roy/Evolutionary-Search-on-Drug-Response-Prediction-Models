@@ -34,6 +34,9 @@ FITNESS_FUNCTIONS: Dict[str, Dict[str, object]] = {
         'objective': 'lnic50',
         'maximize': False,
         'description': 'GPDRP GNN: predicted ln(IC50) for a (molecule, cell line) pair',
+        # Module exposing add_arguments(parser) / build(args) / describe(args).
+        # Lets an optimizer offer this model's flags without knowing them.
+        'cli': 'DRP_Fitness_Functions.gpdrp.cli',
     },
 }
 
@@ -43,20 +46,53 @@ def available() -> Tuple[str, ...]:
     return tuple(sorted(FITNESS_FUNCTIONS))
 
 
-def get_interface(name: str, **kwargs):
-    """Build a fitness function by name.
-
-    Imported lazily so that loading this package does not drag in one model's
-    dependencies when another was wanted.
-    """
+def _entry(name: str) -> Dict[str, object]:
     if name not in FITNESS_FUNCTIONS:
         raise ValueError(
             f'Unknown fitness function {name!r}. Available: {list(available())}'
         )
+    return FITNESS_FUNCTIONS[name]
+
+
+def objective_of(name: str) -> Tuple[str, bool]:
+    """``(objective_property, maximize)`` for a fitness function.
+
+    An optimizer uses this so the objective and its direction come from the
+    model rather than being retyped on every command line.
+    """
+    entry = _entry(name)
+    return str(entry['objective']), bool(entry['maximize'])
+
+
+def description_of(name: str) -> str:
+    """One-line description, for help text."""
+    return str(_entry(name)['description'])
+
+
+def get_cli(name: str):
+    """The fitness function's CLI adapter module.
+
+    Exposes ``add_arguments(parser)``, ``build(args)`` and ``describe(args)``.
+    Imported lazily so naming one model never loads another's dependencies.
+    """
+    import importlib
+    return importlib.import_module(str(_entry(name)['cli']))
+
+
+def get_interface(name: str, **kwargs):
+    """Build a fitness function directly, bypassing the CLI adapter."""
+    _entry(name)
     if name == 'gpdrp':
         from .gpdrp import GPDRPInterface
         return GPDRPInterface(**kwargs)
     raise AssertionError(f'registered but not constructible: {name!r}')
 
 
-__all__ = ['FITNESS_FUNCTIONS', 'available', 'get_interface']
+__all__ = [
+    'FITNESS_FUNCTIONS',
+    'available',
+    'objective_of',
+    'description_of',
+    'get_cli',
+    'get_interface',
+]

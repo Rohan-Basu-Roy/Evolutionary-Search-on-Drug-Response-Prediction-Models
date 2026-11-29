@@ -1,4 +1,4 @@
-# `variation` — molecular variation operators
+# `Variation` — molecular variation operators
 
 Everything needed to **propose** molecules for an evolutionary search: mutation,
 crossover, validation, and initial-population synthesis. Nothing here knows how
@@ -6,7 +6,7 @@ a molecule is *scored*, which is what keeps the fitness side (GPDRP inference
 and its structural screens) independently swappable.
 
 ```python
-from variation import MoleculeGenerator
+from Variation import MoleculeGenerator
 
 generator = MoleculeGenerator(seed=42, atom_set='gpdrp', encoding='smiles')
 child = generator.mutate_as_smiles('CC(=O)Nc1ccccc1')
@@ -78,7 +78,7 @@ Each is a registry. None requires editing the code that consumes it.
 **A chemistry box** — a different element set or size window:
 
 ```python
-from variation import AtomSet, register_atom_set
+from Variation import AtomSet, register_atom_set
 
 register_atom_set(AtomSet(
     name='no_halogen',
@@ -98,7 +98,7 @@ preference. `gpdrp` sets 65.
 methods and register the class:
 
 ```python
-# variation/encodings/selfies.py
+# Variation/encodings/selfies.py
 from . import Encoding, register_encoding
 
 class SelfiesEncoding(Encoding):
@@ -127,7 +127,7 @@ works everywhere. Notes for implementers:
 from:
 
 ```python
-from variation.seeds import register_base_library
+from Variation.seeds import register_base_library
 register_base_library('gpdrp', ('c1ccccc1', 'C1CCNCC1'), overwrite=True)
 ```
 

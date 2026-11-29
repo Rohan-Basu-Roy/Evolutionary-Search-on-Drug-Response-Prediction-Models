@@ -3,7 +3,7 @@ The SMILES encoding: mutate molecules as SMILES strings directly.
 
 Encoding and decoding are identity operations, since SMILES is already the
 interchange format this project uses. What this class adds over the raw
-operators in :mod:`variation.mutation` is the selection policy: which of the
+operators in :mod:`Variation.mutation` is the selection policy: which of the
 seven operators to try, how often, and how many times to retry before
 reporting failure -- plus the per-operator success bookkeeping that makes
 adaptive weighting possible.
@@ -38,7 +38,7 @@ class SmilesEncoding(Encoding):
     Args:
         atom_set: Chemistry box, or the name of a registered one.
         mutation_weights: Operator name to relative weight, using the names in
-            :data:`variation.mutation.OPERATOR_NAMES`. Need not sum to 1; it is
+            :data:`Variation.mutation.OPERATOR_NAMES`. Need not sum to 1; it is
             normalised. Defaults to uniform across all seven.
     """
 

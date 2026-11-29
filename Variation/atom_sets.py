@@ -64,7 +64,7 @@ class AtomSet:
         if unknown:
             raise ValueError(
                 f"atom set '{self.name}': no MAX_VALENCE entry for {unknown}. "
-                f"Add it to variation.atom_sets.MAX_VALENCE."
+                f"Add it to Variation.atom_sets.MAX_VALENCE."
             )
         stray = [a for a in self.multivalent if a not in self.atoms]
         if stray:

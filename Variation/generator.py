@@ -16,7 +16,7 @@ variants return the internal form instead, for archive-based algorithms
 (MAP-Elites, MOME) that keep solutions in that form.
 
 The class holds no encoding-specific branches. Representation-dependent work
-is delegated to a :class:`variation.encodings.Encoding`, so adding a
+is delegated to a :class:`Variation.encodings.Encoding`, so adding a
 representation does not touch this file.
 
 Randomness: this seeds and draws from the global :mod:`random` module rather
@@ -63,7 +63,7 @@ class MoleculeGenerator:
         atom_set: Chemistry box, or the name of a registered one. Defaults to
             ``'gpdrp'``.
         encoding: Internal representation to search in. Only ``'smiles'`` ships
-            today; see :mod:`variation.encodings` for adding more.
+            today; see :mod:`Variation.encodings` for adding more.
     """
 
     def __init__(
@@ -232,7 +232,7 @@ class MoleculeGenerator:
 
         Only needed when a run was given fewer real starting molecules than it
         wants. Each member is a scaffold from this chemistry box's library
-        (see :mod:`variation.seeds`) with 5-15 random mutations applied, so the
+        (see :mod:`Variation.seeds`) with 5-15 random mutations applied, so the
         population is diverse but still reproducible from ``seed``.
 
         Args:
@@ -257,7 +257,7 @@ class MoleculeGenerator:
             raise RuntimeError(
                 f"No base molecule for atom set '{self.atom_set.name}' could be "
                 f"encoded as '{self.encoding}'. Register a library with "
-                f"variation.seeds.register_base_library()."
+                f"Variation.seeds.register_base_library()."
             )
 
         population: List[str] = []
