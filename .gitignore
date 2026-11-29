@@ -6,3 +6,5 @@ __pycache__/
 *.pth
 results/
 outputs/
+# Populations synthesised by variation.MoleculeGenerator(save_to_file=True)
+variation/generated_seeds/
